@@ -1,0 +1,4 @@
+reports/
+*.key
+secrets*
+*.local.ps1
