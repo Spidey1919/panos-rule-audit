@@ -84,3 +84,33 @@ function Test-LoggingOff {
         }
     }
 }
+
+function Test-Disabled {
+    param($Rules)
+    foreach ($r in $Rules) {
+        if ($r.Disabled) {
+            [PSCustomObject]@{
+                Rule     = $r.Name
+                Position = $r.Position
+                Check    = 'Disabled'
+                Severity = 'Low'
+                Detail   = 'Rule is disabled (clean-up candidate)'
+            }
+        }
+    }
+}
+
+function Test-NoDescription {
+    param($Rules)
+    foreach ($r in $Rules) {
+        if ([string]::IsNullOrWhiteSpace($r.Description)) {
+            [PSCustomObject]@{
+                Rule     = $r.Name
+                Position = $r.Position
+                Check    = 'NoDescription'
+                Severity = 'Low'
+                Detail   = 'Rule has no description (purpose and owner unclear)'
+            }
+        }
+    }
+}
