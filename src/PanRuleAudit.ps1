@@ -114,3 +114,35 @@ function Test-NoDescription {
         }
     }
 }
+
+function Test-Covers {
+    param($A, $B)
+    ($A -contains 'any') -or (@($B | Where-Object { $A -notcontains $_ }).Count -eq 0)
+}
+
+function Test-Shadowed {
+    param($Rules)
+    $active = @($Rules | Where-Object { -not $_.Disabled })
+    for ($i = 1; $i -lt $active.Count; $i++) {
+        $b = $active[$i]
+        for ($j = 0; $j -lt $i; $j++) {
+            $a = $active[$j]
+            $covered = (Test-Covers $a.From        $b.From) -and
+                       (Test-Covers $a.To          $b.To) -and
+                       (Test-Covers $a.Source      $b.Source) -and
+                       (Test-Covers $a.Destination $b.Destination) -and
+                       (Test-Covers $a.Application $b.Application) -and
+                       (Test-Covers $a.Service     $b.Service)
+            if ($covered) {
+                [PSCustomObject]@{
+                    Rule     = $b.Name
+                    Position = $b.Position
+                    Check    = 'Shadowed'
+                    Severity = 'High'
+                    Detail   = "Shadowed by earlier rule '$($a.Name)' (position $($a.Position)); this rule is never reached"
+                }
+                break
+            }
+        }
+    }
+}
