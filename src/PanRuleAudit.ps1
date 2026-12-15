@@ -146,3 +146,16 @@ function Test-Shadowed {
         }
     }
 }
+
+function Invoke-AllChecks {
+    param($Rules)
+    @(
+        Test-AnyAny        $Rules
+        Test-BroadRule     $Rules
+        Test-NoProfile     $Rules
+        Test-LoggingOff    $Rules
+        Test-Disabled      $Rules
+        Test-NoDescription $Rules
+        Test-Shadowed      $Rules
+    )
+}
