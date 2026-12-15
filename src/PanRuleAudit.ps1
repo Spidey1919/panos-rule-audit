@@ -54,3 +54,18 @@ function Test-BroadRule {
         }
     }
 }
+
+function Test-NoProfile {
+    param($Rules)
+    foreach ($r in $Rules | Where-Object { $_.Action -eq 'allow' -and -not $_.Disabled }) {
+        if  (-not $r.HasProfile) {
+            [PSCustomObject]@{
+                Rule     = $r.Name
+                Position = $r.Position
+                Check    = 'NoSecurityProfile'
+                Severity = 'Medium'
+                Detail   = 'Allow rule has no security profile (no threat inspection)'
+            }
+        }
+    }
+}
