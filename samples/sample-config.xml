@@ -1,48 +1,4 @@
-<config>
-  <devices><entry name="localhost.localdomain"><vsys><entry name="vsys1">
-    <rulebase><security><rules>
-
-      <entry name="Allow-Web-Out">
-        <from><member>trust</member></from><to><member>untrust</member></to>
-        <source><member>10.10.0.0/16</member></source>
-        <destination><member>any</member></destination>
-        <application><member>web-browsing</member><member>ssl</member></application>
-        <service><member>application-default</member></service>
-        <action>allow</action><log-end>yes</log-end>
-        <profile-setting><group><member>default</member></group></profile-setting>
-        <description>Users to internet web</description>
-      </entry>
-
-      <entry name="Temp-Any-Any">
-        <from><member>any</member></from><to><member>any</member></to>
-        <source><member>any</member></source><destination><member>any</member></destination>
-        <application><member>any</member></application><service><member>any</member></service>
-        <action>allow</action>
-      </entry>
-
-      <entry name="Old-Vendor-Access">
-        <from><member>untrust</member></from><to><member>dmz</member></to>
-        <source><member>203.0.113.10</member></source>
-        <destination><member>172.16.1.5</member></destination>
-        <application><member>ssh</member></application>
-        <service><member>application-default</member></service>
-        <action>allow</action><disabled>yes</disabled>
-      </entry>
-
-      <entry name="Web-Out-Duplicate">
-        <from><member>trust</member></from><to><member>untrust</member></to>
-        <source><member>10.10.0.0/16</member></source>
-        <destination><member>any</member></destination>
-        <application><member>ssl</member></application>
-        <service><member>application-default</member></service>
-        <action>allow</action><log-end>no</log-end>
-      </entry>
-
-    </rules></security></rulebase>
-  </entry></vsys></entry></devices>
-</config>
-
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <config>
   <devices>
     <entry name="localhost.localdomain">
@@ -192,4 +148,3 @@
     </entry>
   </devices>
 </config>
-
