@@ -69,3 +69,18 @@ function Test-NoProfile {
         }
     }
 }
+
+function Test-LoggingOff {
+    param($Rules)
+    foreach ($r in $Rules | Where-Object { $_.Action -eq 'allow' -and -not $_.Disabled }) {
+        if (-not $r.LogEnd) {
+            [PSCustomObject]@{
+                Rule     = $r.Name
+                Position = $r.Position
+                Check    = 'LoggingOff'
+                Severity = 'Medium'
+                Detail   = 'Logging at session end is disabled (no audit trail)'
+            }
+        }
+    }
+}
