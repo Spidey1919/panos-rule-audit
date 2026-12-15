@@ -1,0 +1,195 @@
+<config>
+  <devices><entry name="localhost.localdomain"><vsys><entry name="vsys1">
+    <rulebase><security><rules>
+
+      <entry name="Allow-Web-Out">
+        <from><member>trust</member></from><to><member>untrust</member></to>
+        <source><member>10.10.0.0/16</member></source>
+        <destination><member>any</member></destination>
+        <application><member>web-browsing</member><member>ssl</member></application>
+        <service><member>application-default</member></service>
+        <action>allow</action><log-end>yes</log-end>
+        <profile-setting><group><member>default</member></group></profile-setting>
+        <description>Users to internet web</description>
+      </entry>
+
+      <entry name="Temp-Any-Any">
+        <from><member>any</member></from><to><member>any</member></to>
+        <source><member>any</member></source><destination><member>any</member></destination>
+        <application><member>any</member></application><service><member>any</member></service>
+        <action>allow</action>
+      </entry>
+
+      <entry name="Old-Vendor-Access">
+        <from><member>untrust</member></from><to><member>dmz</member></to>
+        <source><member>203.0.113.10</member></source>
+        <destination><member>172.16.1.5</member></destination>
+        <application><member>ssh</member></application>
+        <service><member>application-default</member></service>
+        <action>allow</action><disabled>yes</disabled>
+      </entry>
+
+      <entry name="Web-Out-Duplicate">
+        <from><member>trust</member></from><to><member>untrust</member></to>
+        <source><member>10.10.0.0/16</member></source>
+        <destination><member>any</member></destination>
+        <application><member>ssl</member></application>
+        <service><member>application-default</member></service>
+        <action>allow</action><log-end>no</log-end>
+      </entry>
+
+    </rules></security></rulebase>
+  </entry></vsys></entry></devices>
+</config>
+
+<?xml version="1.0"?>
+<config>
+  <devices>
+    <entry name="localhost.localdomain">
+      <vsys>
+        <entry name="vsys1">
+          <rulebase>
+            <security>
+              <rules>
+
+                <!-- Rule 1: GOOD -->
+                <entry name="Allow-Web-Out">
+                  <from><member>trust</member></from>
+                  <to><member>untrust</member></to>
+                  <source><member>10.10.0.0/16</member></source>
+                  <destination><member>any</member></destination>
+                  <application>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                  </application>
+                  <service><member>application-default</member></service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <profile-setting>
+                    <group><member>default</member></group>
+                  </profile-setting>
+                  <description>Users to internet web</description>
+                </entry>
+
+                <!-- Rule 2: BAD - ANY TO ANY -->
+                <entry name="Temp-Any-Any">
+                  <from><member>any</member></from>
+                  <to><member>any</member></to>
+                  <source><member>any</member></source>
+                  <destination><member>any</member></destination>
+                  <application><member>any</member></application>
+                  <service><member>any</member></service>
+                  <action>allow</action>
+                </entry>
+
+                <!-- Rule 3: BAD - DISABLED AND NO DESCRIPTION -->
+                <entry name="Old-Vendor-Access">
+                  <from><member>untrust</member></from>
+                  <to><member>dmz</member></to>
+                  <source><member>203.0.113.10</member></source>
+                  <destination><member>172.16.1.5</member></destination>
+                  <application><member>ssh</member></application>
+                  <service><member>application-default</member></service>
+                  <action>allow</action>
+                  <disabled>yes</disabled>
+                </entry>
+
+                <!-- Rule 4: BAD - DUPLICATE AND LOGGING OFF -->
+                <entry name="Web-Out-Duplicate">
+                  <from><member>trust</member></from>
+                  <to><member>untrust</member></to>
+                  <source><member>10.10.0.0/16</member></source>
+                  <destination><member>any</member></destination>
+                  <application><member>ssl</member></application>
+                  <service><member>application-default</member></service>
+                  <action>allow</action>
+                  <log-end>no</log-end>
+                </entry>
+
+                <!-- Rule 5: GOOD - RESTRICTED DNS ACCESS -->
+                <entry name="Allow-DNS-Out">
+                  <from><member>trust</member></from>
+                  <to><member>trust</member></to>
+                  <source><member>10.10.0.0/16</member></source>
+                  <destination><member>10.10.1.10</member></destination>
+                  <application><member>dns</member></application>
+                  <service><member>application-default</member></service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <profile-setting>
+                    <group><member>default</member></group>
+                  </profile-setting>
+                  <description>Allow internal clients to use approved DNS resolver</description>
+                </entry>
+
+                <!-- Rule 6: BAD - ANY SERVICE TO SPECIFIC DESTINATION -->
+                <entry name="Allow-Any-Service-App">
+                  <from><member>trust</member></from>
+                  <to><member>dmz</member></to>
+                  <source><member>10.10.0.0/16</member></source>
+                  <destination><member>172.16.1.20</member></destination>
+                  <application><member>any</member></application>
+                  <service><member>any</member></service>
+                  <action>allow</action>
+                  <description>Temporary application server access</description>
+                </entry>
+
+                <!-- Rule 7: BAD - UNRESTRICTED ADMIN ACCESS -->
+                <entry name="Allow-Admin-Anywhere">
+                  <from><member>any</member></from>
+                  <to><member>any</member></to>
+                  <source><member>any</member></source>
+                  <destination><member>10.10.1.50</member></destination>
+                  <application><member>ssh</member></application>
+                  <service><member>any</member></service>
+                  <action>allow</action>
+                  <log-end>no</log-end>
+                </entry>
+
+                <!-- Rule 8: BAD - INTERNET TO DMZ, NO DESCRIPTION -->
+                <entry name="Allow-Internet-DMZ">
+                  <from><member>untrust</member></from>
+                  <to><member>dmz</member></to>
+                  <source><member>any</member></source>
+                  <destination><member>172.16.1.20</member></destination>
+                  <application><member>any</member></application>
+                  <service><member>any</member></service>
+                  <action>allow</action>
+                  <log-end>no</log-end>
+                </entry>
+
+                <!-- Rule 9: BAD - DISABLED LEGACY RULE -->
+                <entry name="Legacy-Database-Access">
+                  <from><member>trust</member></from>
+                  <to><member>dmz</member></to>
+                  <source><member>10.10.0.0/16</member></source>
+                  <destination><member>172.16.1.30</member></destination>
+                  <application><member>mysql</member></application>
+                  <service><member>application-default</member></service>
+                  <action>allow</action>
+                  <disabled>yes</disabled>
+                  <description>Legacy database access rule</description>
+                </entry>
+
+                <!-- Rule 10: GOOD - EXPLICIT DENY -->
+                <entry name="Deny-Guest-Internal">
+                  <from><member>guest</member></from>
+                  <to><member>trust</member></to>
+                  <source><member>192.168.50.0/24</member></source>
+                  <destination><member>10.10.0.0/16</member></destination>
+                  <application><member>any</member></application>
+                  <service><member>any</member></service>
+                  <action>deny</action>
+                  <log-end>yes</log-end>
+                  <description>Prevent guest network access to internal resources</description>
+                </entry>
+
+              </rules>
+            </security>
+          </rulebase>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config>
+
