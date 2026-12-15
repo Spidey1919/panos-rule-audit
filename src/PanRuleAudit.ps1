@@ -38,3 +38,19 @@ function Test-AnyAny {
         }
     }
 }
+
+function Test-BroadRule {
+    param($Rules)
+    foreach ($r in $Rules | Where-Object { $_.Action -eq 'allow' -and -not $_.Disabled }) {
+        if (($r.Destination -contains 'any' -and $r.Service -contains 'any') -or
+            $r.Application -contains 'any') {
+            [PSCustomObject]@{
+                Rule     = $r.Name
+                Position = $r.Position
+                Check    = 'BroadRule'
+                Severity = 'Medium'
+                Detail   = 'Allows any destination and service, or any application'
+            }
+        }
+    }
+}
