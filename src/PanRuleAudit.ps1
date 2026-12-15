@@ -22,3 +22,19 @@ function Get-RulesFromXml {
         }
     }
 }
+
+function Test-AnyAny {
+    param($Rules)
+    foreach ($r in $Rules | Where-Object { $_.Action -eq 'allow' -and -not $_.Disabled }) {
+        if ($r.Source -contains 'any' -and $r.Destination -contains 'any' -and
+            $r.Application -contains 'any' -and $r.Service -contains 'any') {
+            [PSCustomObject]@{
+                Rule     = $r.Name
+                Position = $r.Position
+                Check    = 'AnyAny'
+                Severity = 'High'
+                Detail   = 'Allows any source, destination, application and service'
+            }
+        }
+    }
+}
